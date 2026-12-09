@@ -11609,19 +11609,6 @@
                 "sensitive": false
               },
               {
-                "argument": "company_id",
-                "description": null,
-                "name": "company_id",
-                "option": "company-id",
-                "required": false,
-                "schema": {
-                  "format": "uuid",
-                  "kind": "string",
-                  "nullable": true
-                },
-                "sensitive": false
-              },
-              {
                 "argument": "custom_field_values",
                 "description": null,
                 "name": "custom_field_values",
@@ -11631,6 +11618,19 @@
                   "kind": "json",
                   "maxProperties": 100,
                   "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "company_id",
+                "description": null,
+                "name": "company_id",
+                "option": "company-id",
+                "required": false,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": true
                 },
                 "sensitive": false
               }
@@ -12293,19 +12293,6 @@
                 "sensitive": false
               },
               {
-                "argument": "company_id",
-                "description": null,
-                "name": "company_id",
-                "option": "company-id",
-                "required": false,
-                "schema": {
-                  "format": "uuid",
-                  "kind": "string",
-                  "nullable": true
-                },
-                "sensitive": false
-              },
-              {
                 "argument": "custom_field_values",
                 "description": null,
                 "name": "custom_field_values",
@@ -12315,6 +12302,19 @@
                   "kind": "json",
                   "maxProperties": 100,
                   "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "company_id",
+                "description": null,
+                "name": "company_id",
+                "option": "company-id",
+                "required": false,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": true
                 },
                 "sensitive": false
               }
@@ -14366,6 +14366,19 @@
                 "sensitive": false
               },
               {
+                "argument": "custom_field_values",
+                "description": null,
+                "name": "custom_field_values",
+                "option": "custom-field-values",
+                "required": false,
+                "schema": {
+                  "kind": "json",
+                  "maxProperties": 100,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "stage",
                 "description": null,
                 "name": "stage",
@@ -14411,19 +14424,6 @@
                   "format": "uuid",
                   "kind": "string",
                   "nullable": true
-                },
-                "sensitive": false
-              },
-              {
-                "argument": "custom_field_values",
-                "description": null,
-                "name": "custom_field_values",
-                "option": "custom-field-values",
-                "required": false,
-                "schema": {
-                  "kind": "json",
-                  "maxProperties": 100,
-                  "nullable": false
                 },
                 "sensitive": false
               }
@@ -14978,6 +14978,19 @@
                 "sensitive": false
               },
               {
+                "argument": "custom_field_values",
+                "description": null,
+                "name": "custom_field_values",
+                "option": "custom-field-values",
+                "required": false,
+                "schema": {
+                  "kind": "json",
+                  "maxProperties": 100,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "stage",
                 "description": null,
                 "name": "stage",
@@ -15023,19 +15036,6 @@
                   "format": "uuid",
                   "kind": "string",
                   "nullable": true
-                },
-                "sensitive": false
-              },
-              {
-                "argument": "custom_field_values",
-                "description": null,
-                "name": "custom_field_values",
-                "option": "custom-field-values",
-                "required": false,
-                "schema": {
-                  "kind": "json",
-                  "maxProperties": 100,
-                  "nullable": false
                 },
                 "sensitive": false
               }
@@ -22226,7 +22226,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "Stream a profile image referenced by a user response.",
+          "description": "Stream a profile image referenced by a user response.\n\nThe stored URL points here from both surfaces, so the admin console's\nsession reads it too when it is the only one the browser holds.",
           "method": "GET",
           "name": "get-user-profile-image",
           "operation_id": "get_user_profile_image",
@@ -32942,7 +32942,7 @@
       ]
     }
   ],
-  "openapi_sha256": "bb4b75ce4ea6e4336410367abd055c49a014a436ac7aa6e406baafa7ed70149d",
+  "openapi_sha256": "b30d6690579488b941c213916497f8a1af473928fd8025192d5055d8b2bb8e95",
   "operation_count": 362,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
