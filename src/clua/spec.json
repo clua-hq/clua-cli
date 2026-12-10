@@ -15893,7 +15893,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "List inbox messages for the current user in their default workspace.",
+          "description": "List inbox messages for the current user in their default workspace.\n\n`search` narrows the list to messages whose kind is one of\n`search_kinds` or whose written values (an address, a name) contain\nevery word of it. The server stores no words, so the client sends as\n`search_kinds` the kinds whose title in the reader's language matches.",
           "method": "GET",
           "name": "list-messages",
           "operation_id": "list_inbox_messages",
@@ -15955,6 +15955,38 @@
               "location": "query",
               "name": "kinds",
               "option": "kinds",
+              "required": false,
+              "schema": {
+                "items": {
+                  "format": null,
+                  "kind": "string",
+                  "nullable": false
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
+              "argument": "search",
+              "description": null,
+              "location": "query",
+              "name": "search",
+              "option": "search",
+              "required": false,
+              "schema": {
+                "format": null,
+                "kind": "string",
+                "maxLength": 100,
+                "nullable": true
+              }
+            },
+            {
+              "argument": "search_kinds",
+              "description": null,
+              "location": "query",
+              "name": "search_kinds",
+              "option": "search-kinds",
               "required": false,
               "schema": {
                 "items": {
@@ -32942,7 +32974,7 @@
       ]
     }
   ],
-  "openapi_sha256": "b30d6690579488b941c213916497f8a1af473928fd8025192d5055d8b2bb8e95",
+  "openapi_sha256": "e25529e0fb2d6db3cc113779acf6a4607d779a148d705e22a2190f0471a917f1",
   "operation_count": 362,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
