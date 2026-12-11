@@ -37,16 +37,19 @@ that is set); the file holds no secrets.
 `clua.nulara.de` runs without a language model, so `clua agent run` and the
 `agents`, `skills` and `threads` commands answer 404 there.
 
-## Claude Code
+## Claude Code and Codex
 
 ```console
 clua claude-code install
+clua codex install
 ```
 
-installs a skill that teaches Claude Code the CLI: signing in, `--json`,
-`--dry-run` and `--yes`, the exit codes, `--all` and `describe`. It goes to
-`~/.claude/skills/clua/`; `--project` puts it into `.claude/skills/` of the
-current directory instead. `clua claude-code show` prints it for other agents.
+installs a skill that teaches Claude Code or Codex the CLI: signing in,
+`--json`, `--dry-run` and `--yes`, the exit codes, `--all` and `describe`. It
+goes to `~/.claude/skills/clua/` for Claude Code and `~/.agents/skills/clua/`
+for Codex; `--project` puts it into `.claude/skills/` or `.agents/skills/` of
+the current directory instead. `clua claude-code show` prints it for other
+agents.
 
 ## Scripts and agents
 
