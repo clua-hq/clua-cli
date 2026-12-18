@@ -28,7 +28,7 @@ whose commands mirror the API one to one.
   `--input body.json` (or `--input -` for stdin) instead of single options.
 - A command that returns a file (an export, an attachment) needs
   `--output <path>`; with `--json` it reports where the file went.
-- `clua.nulara.de` runs without a language model. `clua agent run` and the
+- `intern.nulara.de` runs without a language model. `clua agent run` and the
   `agents`, `skills` and `threads` commands answer 404 there; you are the
   model, so use the typed commands.
 

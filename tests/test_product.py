@@ -16,7 +16,7 @@ from clua import PRODUCT
 def test_the_product_names_clua_and_its_production_api() -> None:
     assert PRODUCT.name == "clua"
     assert PRODUCT.display_name == "Clua"
-    assert PRODUCT.api_url == "https://api.clua.nulara.de/v1/app"
+    assert PRODUCT.api_url == "https://api.intern.nulara.de/v1/app"
     assert PRODUCT.oauth_client_id == "clua-cli"
     assert PRODUCT.version == version("clua")
 

@@ -7,7 +7,7 @@ from xiii_cli_core.main import build_app, run
 PRODUCT = Product(
     name="clua",
     display_name="Clua",
-    api_url="https://api.clua.nulara.de/v1/app",
+    api_url="https://api.intern.nulara.de/v1/app",
     oauth_client_id="clua-cli",
     manifest=files(__name__).joinpath("spec.json"),
     version=version("clua"),

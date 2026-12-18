@@ -22,7 +22,7 @@ clua tasks list --json
 clua --help
 ```
 
-The CLI talks to the production API (`https://api.clua.nulara.de/v1/app`)
+The CLI talks to the production API (`https://api.intern.nulara.de/v1/app`)
 unless `--api-url`, `CLUA_API_URL` or the nearest `.clua.toml`
 (`api_url = "…"`) names another one.
 
@@ -34,7 +34,7 @@ access token from the app's API key settings instead. Which workspace a command
 acts as is kept in `~/.config/clua/state.json` (`$XDG_CONFIG_HOME/clua/` when
 that is set); the file holds no secrets.
 
-`clua.nulara.de` runs without a language model, so `clua agent run` and the
+`intern.nulara.de` runs without a language model, so `clua agent run` and the
 `agents`, `skills` and `threads` commands answer 404 there.
 
 ## Claude Code and Codex
