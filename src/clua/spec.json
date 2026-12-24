@@ -8596,6 +8596,28 @@
                 "sensitive": false
               },
               {
+                "argument": "rejection_reason",
+                "description": "Why the application ended; kept only while the stage is rejected.",
+                "name": "rejection_reason",
+                "option": "rejection-reason",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "qualification",
+                    "other_candidate",
+                    "salary",
+                    "position_closed",
+                    "withdrawn",
+                    "offer_declined",
+                    "no_response",
+                    "other"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "source",
                 "description": null,
                 "name": "source",
@@ -8772,6 +8794,26 @@
                       "maximum": 5.0,
                       "minimum": 0.0,
                       "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rejection_reason": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "qualification",
+                        "other_candidate",
+                        "salary",
+                        "position_closed",
+                        "withdrawn",
+                        "offer_declined",
+                        "no_response",
+                        "other"
+                      ],
+                      "type": "string"
                     },
                     {
                       "type": "null"
@@ -9003,6 +9045,33 @@
               }
             },
             {
+              "argument": "rejection_reasons",
+              "description": null,
+              "location": "query",
+              "name": "rejection_reasons",
+              "option": "rejection-reasons",
+              "required": false,
+              "schema": {
+                "items": {
+                  "kind": "enum",
+                  "nullable": false,
+                  "values": [
+                    "qualification",
+                    "other_candidate",
+                    "salary",
+                    "position_closed",
+                    "withdrawn",
+                    "offer_declined",
+                    "no_response",
+                    "other"
+                  ]
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
               "argument": "job_posting_ids",
               "description": null,
               "location": "query",
@@ -9057,6 +9126,7 @@
                   "source",
                   "owner_name",
                   "created_by_name",
+                  "rejected_at",
                   "updated_at"
                 ]
               }
@@ -9176,6 +9246,28 @@
                     "offer",
                     "hired",
                     "rejected"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "rejection_reason",
+                "description": "Why the application ended; kept only while the stage is rejected.",
+                "name": "rejection_reason",
+                "option": "rejection-reason",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "qualification",
+                    "other_candidate",
+                    "salary",
+                    "position_closed",
+                    "withdrawn",
+                    "offer_declined",
+                    "no_response",
+                    "other"
                   ]
                 },
                 "sensitive": false
@@ -9357,6 +9449,26 @@
                       "maximum": 5.0,
                       "minimum": 0.0,
                       "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rejection_reason": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "qualification",
+                        "other_candidate",
+                        "salary",
+                        "position_closed",
+                        "withdrawn",
+                        "offer_declined",
+                        "no_response",
+                        "other"
+                      ],
+                      "type": "string"
                     },
                     {
                       "type": "null"
@@ -10684,6 +10796,69 @@
                 "sensitive": false
               },
               {
+                "argument": "postal_code",
+                "description": null,
+                "name": "postal_code",
+                "option": "postal-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 20,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "city",
+                "description": null,
+                "name": "city",
+                "option": "city",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 120,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "country_code",
+                "description": null,
+                "name": "country_code",
+                "option": "country-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": true,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "type",
+                "description": null,
+                "name": "type",
+                "option": "type",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "customer",
+                    "lead",
+                    "investor",
+                    "partner",
+                    "supplier"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "industry",
                 "description": null,
                 "name": "industry",
@@ -10745,6 +10920,30 @@
                   "anyOf": [
                     {
                       "maxLength": 500,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "city": {
+                  "anyOf": [
+                    {
+                      "maxLength": 120,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "country_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 2,
+                      "minLength": 2,
+                      "pattern": "^[A-Z]{2}$",
                       "type": "string"
                     },
                     {
@@ -10834,6 +11033,34 @@
                   "anyOf": [
                     {
                       "maxLength": 50,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "postal_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 20,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "customer",
+                        "lead",
+                        "investor",
+                        "partner",
+                        "supplier"
+                      ],
                       "type": "string"
                     },
                     {
@@ -11004,6 +11231,51 @@
               }
             },
             {
+              "argument": "types",
+              "description": null,
+              "location": "query",
+              "name": "types",
+              "option": "types",
+              "required": false,
+              "schema": {
+                "items": {
+                  "kind": "enum",
+                  "nullable": false,
+                  "values": [
+                    "customer",
+                    "lead",
+                    "investor",
+                    "partner",
+                    "supplier"
+                  ]
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
+              "argument": "country_codes",
+              "description": null,
+              "location": "query",
+              "name": "country_codes",
+              "option": "country-codes",
+              "required": false,
+              "schema": {
+                "items": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": false,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
               "argument": "owner_user_ids",
               "description": null,
               "location": "query",
@@ -11151,6 +11423,69 @@
                 "sensitive": false
               },
               {
+                "argument": "postal_code",
+                "description": null,
+                "name": "postal_code",
+                "option": "postal-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 20,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "city",
+                "description": null,
+                "name": "city",
+                "option": "city",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 120,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "country_code",
+                "description": null,
+                "name": "country_code",
+                "option": "country-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": true,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "type",
+                "description": null,
+                "name": "type",
+                "option": "type",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "customer",
+                    "lead",
+                    "investor",
+                    "partner",
+                    "supplier"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "industry",
                 "description": null,
                 "name": "industry",
@@ -11212,6 +11547,30 @@
                   "anyOf": [
                     {
                       "maxLength": 500,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "city": {
+                  "anyOf": [
+                    {
+                      "maxLength": 120,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "country_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 2,
+                      "minLength": 2,
+                      "pattern": "^[A-Z]{2}$",
                       "type": "string"
                     },
                     {
@@ -11301,6 +11660,34 @@
                   "anyOf": [
                     {
                       "maxLength": 50,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "postal_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 20,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "customer",
+                        "lead",
+                        "investor",
+                        "partner",
+                        "supplier"
+                      ],
                       "type": "string"
                     },
                     {
@@ -11478,6 +11865,20 @@
                 "sensitive": false
               },
               {
+                "argument": "mobile_phone",
+                "description": null,
+                "name": "mobile_phone",
+                "option": "mobile-phone",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 50,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "position",
                 "description": null,
                 "name": "position",
@@ -11585,6 +11986,50 @@
                 "sensitive": false
               },
               {
+                "argument": "postal_code",
+                "description": null,
+                "name": "postal_code",
+                "option": "postal-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 20,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "city",
+                "description": null,
+                "name": "city",
+                "option": "city",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 120,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "country_code",
+                "description": null,
+                "name": "country_code",
+                "option": "country-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": true,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "notes",
                 "description": null,
                 "name": "notes",
@@ -11652,10 +12097,34 @@
                     }
                   ]
                 },
+                "city": {
+                  "anyOf": [
+                    {
+                      "maxLength": 120,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "company_id": {
                   "anyOf": [
                     {
                       "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "country_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 2,
+                      "minLength": 2,
+                      "pattern": "^[A-Z]{2}$",
                       "type": "string"
                     },
                     {
@@ -11731,6 +12200,17 @@
                     }
                   ]
                 },
+                "mobile_phone": {
+                  "anyOf": [
+                    {
+                      "maxLength": 50,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "notes": {
                   "anyOf": [
                     {
@@ -11768,6 +12248,17 @@
                   "anyOf": [
                     {
                       "maxLength": 150,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "postal_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 20,
                       "type": "string"
                     },
                     {
@@ -12011,6 +12502,27 @@
               }
             },
             {
+              "argument": "country_codes",
+              "description": null,
+              "location": "query",
+              "name": "country_codes",
+              "option": "country-codes",
+              "required": false,
+              "schema": {
+                "items": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": false,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
               "argument": "owner_user_ids",
               "description": null,
               "location": "query",
@@ -12162,6 +12674,20 @@
                 "sensitive": false
               },
               {
+                "argument": "mobile_phone",
+                "description": null,
+                "name": "mobile_phone",
+                "option": "mobile-phone",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 50,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "position",
                 "description": null,
                 "name": "position",
@@ -12269,6 +12795,50 @@
                 "sensitive": false
               },
               {
+                "argument": "postal_code",
+                "description": null,
+                "name": "postal_code",
+                "option": "postal-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 20,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "city",
+                "description": null,
+                "name": "city",
+                "option": "city",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 120,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "country_code",
+                "description": null,
+                "name": "country_code",
+                "option": "country-code",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 2,
+                  "minLength": 2,
+                  "nullable": true,
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "notes",
                 "description": null,
                 "name": "notes",
@@ -12336,10 +12906,34 @@
                     }
                   ]
                 },
+                "city": {
+                  "anyOf": [
+                    {
+                      "maxLength": 120,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "company_id": {
                   "anyOf": [
                     {
                       "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "country_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 2,
+                      "minLength": 2,
+                      "pattern": "^[A-Z]{2}$",
                       "type": "string"
                     },
                     {
@@ -12415,6 +13009,17 @@
                     }
                   ]
                 },
+                "mobile_phone": {
+                  "anyOf": [
+                    {
+                      "maxLength": 50,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "notes": {
                   "anyOf": [
                     {
@@ -12452,6 +13057,17 @@
                   "anyOf": [
                     {
                       "maxLength": 150,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "postal_code": {
+                  "anyOf": [
+                    {
+                      "maxLength": 20,
                       "type": "string"
                     },
                     {
@@ -14418,6 +15034,27 @@
                 "sensitive": false
               },
               {
+                "argument": "lost_reason",
+                "description": "Why the deal was lost; kept only while the stage is lost.",
+                "name": "lost_reason",
+                "option": "lost-reason",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "price",
+                    "competitor",
+                    "no_budget",
+                    "no_need",
+                    "timing",
+                    "no_response",
+                    "other"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "company_id",
                 "description": null,
                 "name": "company_id",
@@ -14501,6 +15138,25 @@
                   "anyOf": [
                     {
                       "format": "date",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lost_reason": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "price",
+                        "competitor",
+                        "no_budget",
+                        "no_need",
+                        "timing",
+                        "no_response",
+                        "other"
+                      ],
                       "type": "string"
                     },
                     {
@@ -14855,6 +15511,32 @@
               }
             },
             {
+              "argument": "lost_reasons",
+              "description": null,
+              "location": "query",
+              "name": "lost_reasons",
+              "option": "lost-reasons",
+              "required": false,
+              "schema": {
+                "items": {
+                  "kind": "enum",
+                  "nullable": false,
+                  "values": [
+                    "price",
+                    "competitor",
+                    "no_budget",
+                    "no_need",
+                    "timing",
+                    "no_response",
+                    "other"
+                  ]
+                },
+                "kind": "array",
+                "maxItems": 100,
+                "nullable": true
+              }
+            },
+            {
               "argument": "company_ids",
               "description": null,
               "location": "query",
@@ -15030,6 +15712,27 @@
                 "sensitive": false
               },
               {
+                "argument": "lost_reason",
+                "description": "Why the deal was lost; kept only while the stage is lost.",
+                "name": "lost_reason",
+                "option": "lost-reason",
+                "required": false,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": true,
+                  "values": [
+                    "price",
+                    "competitor",
+                    "no_budget",
+                    "no_need",
+                    "timing",
+                    "no_response",
+                    "other"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
                 "argument": "company_id",
                 "description": null,
                 "name": "company_id",
@@ -15113,6 +15816,25 @@
                   "anyOf": [
                     {
                       "format": "date",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lost_reason": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "price",
+                        "competitor",
+                        "no_budget",
+                        "no_need",
+                        "timing",
+                        "no_response",
+                        "other"
+                      ],
                       "type": "string"
                     },
                     {
@@ -16274,15 +16996,20 @@
                 "sensitive": false
               },
               {
-                "argument": "interviewer_user_id",
+                "argument": "interviewer_user_ids",
                 "description": null,
-                "name": "interviewer_user_id",
-                "option": "interviewer-user-id",
+                "name": "interviewer_user_ids",
+                "option": "interviewer-user-ids",
                 "required": false,
                 "schema": {
-                  "format": "uuid",
-                  "kind": "string",
-                  "nullable": true
+                  "items": {
+                    "format": "uuid",
+                    "kind": "string",
+                    "nullable": false
+                  },
+                  "kind": "array",
+                  "maxItems": 20,
+                  "nullable": false
                 },
                 "sensitive": false
               },
@@ -16350,16 +17077,13 @@
                   ],
                   "type": "string"
                 },
-                "interviewer_user_id": {
-                  "anyOf": [
-                    {
-                      "format": "uuid",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                "interviewer_user_ids": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
                 },
                 "location": {
                   "anyOf": [
@@ -16806,15 +17530,20 @@
                 "sensitive": false
               },
               {
-                "argument": "interviewer_user_id",
+                "argument": "interviewer_user_ids",
                 "description": null,
-                "name": "interviewer_user_id",
-                "option": "interviewer-user-id",
+                "name": "interviewer_user_ids",
+                "option": "interviewer-user-ids",
                 "required": false,
                 "schema": {
-                  "format": "uuid",
-                  "kind": "string",
-                  "nullable": true
+                  "items": {
+                    "format": "uuid",
+                    "kind": "string",
+                    "nullable": false
+                  },
+                  "kind": "array",
+                  "maxItems": 20,
+                  "nullable": false
                 },
                 "sensitive": false
               },
@@ -16882,16 +17611,13 @@
                   ],
                   "type": "string"
                 },
-                "interviewer_user_id": {
-                  "anyOf": [
-                    {
-                      "format": "uuid",
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
+                "interviewer_user_ids": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
                 },
                 "location": {
                   "anyOf": [
@@ -33009,7 +33735,7 @@
       ]
     }
   ],
-  "openapi_sha256": "58de3f4ccf9ad07e4fd1080a173c8110919faf06b0bc3997098e35cfc2a6aa86",
+  "openapi_sha256": "07a8f184b3f53da8b2389ea4c4f0f69968b8b80ae283255822a1043148cfb926",
   "operation_count": 362,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
