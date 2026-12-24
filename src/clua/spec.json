@@ -637,6 +637,7 @@
                   "due_at",
                   "type",
                   "owner_name",
+                  "created_by_name",
                   "updated_at"
                 ]
               }
@@ -4491,6 +4492,7 @@
                   "category",
                   "status",
                   "assigned_to_name",
+                  "created_by_name",
                   "location",
                   "purchase_cost_minor_units",
                   "purchase_date",
@@ -9054,6 +9056,7 @@
                   "rating",
                   "source",
                   "owner_name",
+                  "created_by_name",
                   "updated_at"
                 ]
               }
@@ -16673,6 +16676,7 @@
                   "scheduled_at",
                   "duration_minutes",
                   "interviewer_name",
+                  "created_by_name",
                   "rating"
                 ]
               }
@@ -17550,6 +17554,7 @@
                   "salary",
                   "candidate_count",
                   "hiring_manager_name",
+                  "created_by_name",
                   "updated_at"
                 ]
               }
@@ -18535,6 +18540,8 @@
                   "status",
                   "review_due_at",
                   "last_verified_at",
+                  "owner_name",
+                  "created_by_name",
                   "updated_at"
                 ]
               }
@@ -19270,9 +19277,7 @@
           "method": "GET",
           "name": "list",
           "operation_id": "list_llm_usage",
-          "pagination": {
-            "items": "items"
-          },
+          "pagination": null,
           "parameters": [
             {
               "argument": "scope",
@@ -20405,7 +20410,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "List mail messages from mailboxes the user may read.\n\n`send_idempotency_keys` finds the messages released under those keys —\nhow a client that sent with its own key learns the outcome after a reload.",
+          "description": "List mail messages from mailboxes the user may read.\n\n`send_idempotency_keys` finds the messages released under those keys —\nhow a client that sent with its own key learns the outcome after a reload.\n`folder_roles` matches a folder by the role its own mailbox gives it, which a\nname in `folders` cannot do across mailboxes.",
           "method": "GET",
           "name": "list-messages",
           "operation_id": "list_mail_messages",
@@ -20578,6 +20583,33 @@
                 },
                 "kind": "array",
                 "maxItems": 20,
+                "nullable": true
+              }
+            },
+            {
+              "argument": "folder_roles",
+              "description": null,
+              "location": "query",
+              "name": "folder_roles",
+              "option": "folder-roles",
+              "required": false,
+              "schema": {
+                "items": {
+                  "kind": "enum",
+                  "nullable": false,
+                  "values": [
+                    "inbox",
+                    "all",
+                    "archive",
+                    "drafts",
+                    "flagged",
+                    "junk",
+                    "sent",
+                    "trash"
+                  ]
+                },
+                "kind": "array",
+                "maxItems": 10,
                 "nullable": true
               }
             },
@@ -24521,6 +24553,7 @@
                   "start_date",
                   "target_date",
                   "tasks",
+                  "created_by_name",
                   "updated_at"
                 ]
               }
@@ -25241,6 +25274,7 @@
                   "health",
                   "tasks",
                   "owner_name",
+                  "created_by_name",
                   "target_date",
                   "updated_at"
                 ]
@@ -27190,6 +27224,7 @@
                   "status",
                   "priority",
                   "assignee_name",
+                  "created_by_name",
                   "due_date",
                   "estimate_points",
                   "updated_at"
@@ -32974,7 +33009,7 @@
       ]
     }
   ],
-  "openapi_sha256": "e25529e0fb2d6db3cc113779acf6a4607d779a148d705e22a2190f0471a917f1",
+  "openapi_sha256": "a0b3e1c7cc2c27841fb5f68b3c6e0abc04396b610aa660b29cf8de7e3e24cb49",
   "operation_count": 362,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
