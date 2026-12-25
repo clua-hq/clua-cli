@@ -19643,6 +19643,124 @@
           "summary": "Complete Linkedin Oauth"
         },
         {
+          "body": {
+            "content_type": "application/json",
+            "properties": [
+              {
+                "argument": "commentary",
+                "description": "The post text as it appears on LinkedIn.",
+                "name": "commentary",
+                "option": "commentary",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_file_id",
+                "description": "Box file shown under the text: a JPEG, PNG or GIF.",
+                "name": "image_file_id",
+                "option": "image-file-id",
+                "required": false,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_alt_text",
+                "description": "Describes the image; required with one, refused without.",
+                "name": "image_alt_text",
+                "option": "image-alt-text",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 4086,
+                  "minLength": 1,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "connection_id",
+                "description": null,
+                "name": "connection_id",
+                "option": "connection-id",
+                "required": true,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": false
+                },
+                "sensitive": false
+              }
+            ],
+            "required": true,
+            "schema": {
+              "properties": {
+                "commentary": {
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "connection_id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "image_alt_text": {
+                  "anyOf": [
+                    {
+                      "maxLength": 4086,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image_file_id": {
+                  "anyOf": [
+                    {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "commentary",
+                "connection_id"
+              ],
+              "type": "object"
+            },
+            "structured": true
+          },
+          "dangerous": true,
+          "description": "Store a post with its text and optional image without publishing it.",
+          "method": "POST",
+          "name": "create-draft",
+          "operation_id": "create_linkedin_draft",
+          "pagination": null,
+          "parameters": [],
+          "path": "/linkedin/drafts",
+          "response_content_types": [
+            "application/json"
+          ],
+          "summary": "Create Linkedin Draft"
+        },
+        {
           "body": null,
           "dangerous": true,
           "description": "Disconnect an author while retaining immutable publication evidence.",
@@ -19668,6 +19786,35 @@
           "path": "/linkedin/connections/{connection_id}",
           "response_content_types": [],
           "summary": "Delete Linkedin Connection"
+        },
+        {
+          "body": null,
+          "dangerous": false,
+          "description": "Return a post's current revision, author, content and publication status.",
+          "method": "GET",
+          "name": "get-draft",
+          "operation_id": "get_linkedin_draft",
+          "pagination": null,
+          "parameters": [
+            {
+              "argument": "draft_id",
+              "description": null,
+              "location": "path",
+              "name": "draft_id",
+              "option": "draft-id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "kind": "string",
+                "nullable": false
+              }
+            }
+          ],
+          "path": "/linkedin/drafts/{draft_id}",
+          "response_content_types": [
+            "application/json"
+          ],
+          "summary": "Get Linkedin Draft"
         },
         {
           "body": null,
@@ -19773,6 +19920,177 @@
             "content_type": "application/json",
             "properties": [
               {
+                "argument": "commentary",
+                "description": "The post text as it appears on LinkedIn.",
+                "name": "commentary",
+                "option": "commentary",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_file_id",
+                "description": "Box file shown under the text: a JPEG, PNG or GIF.",
+                "name": "image_file_id",
+                "option": "image-file-id",
+                "required": false,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_alt_text",
+                "description": "Describes the image; required with one, refused without.",
+                "name": "image_alt_text",
+                "option": "image-alt-text",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 4086,
+                  "minLength": 1,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "expected_revision",
+                "description": null,
+                "name": "expected_revision",
+                "option": "expected-revision",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "integer",
+                  "minimum": 1.0,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "expected_author_urn",
+                "description": null,
+                "name": "expected_author_urn",
+                "option": "expected-author-urn",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 255,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "expected_author_name",
+                "description": null,
+                "name": "expected_author_name",
+                "option": "expected-author-name",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 255,
+                  "nullable": false
+                },
+                "sensitive": false
+              }
+            ],
+            "required": true,
+            "schema": {
+              "properties": {
+                "commentary": {
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "expected_author_name": {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                "expected_author_urn": {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "minimum": 1.0,
+                  "type": "integer"
+                },
+                "image_alt_text": {
+                  "anyOf": [
+                    {
+                      "maxLength": 4086,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image_file_id": {
+                  "anyOf": [
+                    {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "commentary",
+                "expected_revision",
+                "expected_author_urn",
+                "expected_author_name"
+              ],
+              "type": "object"
+            },
+            "structured": true
+          },
+          "dangerous": true,
+          "description": "Queue exactly the reviewed post for LinkedIn. Public and irreversible.\n\nThe body repeats the draft as it was read; any difference is refused as\nstale. The response is still queued: read the draft again for the outcome,\nand never publish one again whose status is unknown.",
+          "method": "POST",
+          "name": "publish-draft",
+          "operation_id": "publish_linkedin_draft",
+          "pagination": null,
+          "parameters": [
+            {
+              "argument": "draft_id",
+              "description": null,
+              "location": "path",
+              "name": "draft_id",
+              "option": "draft-id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "kind": "string",
+                "nullable": false
+              }
+            }
+          ],
+          "path": "/linkedin/drafts/{draft_id}/publish",
+          "response_content_types": [
+            "application/json"
+          ],
+          "summary": "Publish Linkedin Draft"
+        },
+        {
+          "body": {
+            "content_type": "application/json",
+            "properties": [
+              {
                 "argument": "scope",
                 "description": null,
                 "name": "scope",
@@ -19868,6 +20186,139 @@
             "application/json"
           ],
           "summary": "Start Linkedin Oauth"
+        },
+        {
+          "body": {
+            "content_type": "application/json",
+            "properties": [
+              {
+                "argument": "commentary",
+                "description": "The post text as it appears on LinkedIn.",
+                "name": "commentary",
+                "option": "commentary",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "nullable": false
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_file_id",
+                "description": "Box file shown under the text: a JPEG, PNG or GIF.",
+                "name": "image_file_id",
+                "option": "image-file-id",
+                "required": false,
+                "schema": {
+                  "format": "uuid",
+                  "kind": "string",
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "image_alt_text",
+                "description": "Describes the image; required with one, refused without.",
+                "name": "image_alt_text",
+                "option": "image-alt-text",
+                "required": false,
+                "schema": {
+                  "format": null,
+                  "kind": "string",
+                  "maxLength": 4086,
+                  "minLength": 1,
+                  "nullable": true
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "expected_revision",
+                "description": null,
+                "name": "expected_revision",
+                "option": "expected-revision",
+                "required": true,
+                "schema": {
+                  "format": null,
+                  "kind": "integer",
+                  "minimum": 1.0,
+                  "nullable": false
+                },
+                "sensitive": false
+              }
+            ],
+            "required": true,
+            "schema": {
+              "properties": {
+                "commentary": {
+                  "maxLength": 3000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "minimum": 1.0,
+                  "type": "integer"
+                },
+                "image_alt_text": {
+                  "anyOf": [
+                    {
+                      "maxLength": 4086,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image_file_id": {
+                  "anyOf": [
+                    {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "commentary",
+                "expected_revision"
+              ],
+              "type": "object"
+            },
+            "structured": true
+          },
+          "dangerous": true,
+          "description": "Replace a post's whole content; an image left out is removed.",
+          "method": "PUT",
+          "name": "update-draft",
+          "operation_id": "update_linkedin_draft",
+          "pagination": null,
+          "parameters": [
+            {
+              "argument": "draft_id",
+              "description": null,
+              "location": "path",
+              "name": "draft_id",
+              "option": "draft-id",
+              "required": true,
+              "schema": {
+                "format": "uuid",
+                "kind": "string",
+                "nullable": false
+              }
+            }
+          ],
+          "path": "/linkedin/drafts/{draft_id}",
+          "response_content_types": [
+            "application/json"
+          ],
+          "summary": "Update Linkedin Draft"
         }
       ]
     },
@@ -33735,8 +34186,8 @@
       ]
     }
   ],
-  "openapi_sha256": "07a8f184b3f53da8b2389ea4c4f0f69968b8b80ae283255822a1043148cfb926",
-  "operation_count": 362,
+  "openapi_sha256": "9bb721ac6e91321c7dc181dd749edcf31ce9316aaf7fcaf7ddbf440364eab81e",
+  "operation_count": 366,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
 }
