@@ -1,6 +1,6 @@
 [project]
 name = "clua"
-version = "0.1.0"
+version = "0.1.2"
 description = "Clua command-line access"
 readme = "README.md"
 license = "Apache-2.0"
