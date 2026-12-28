@@ -19763,7 +19763,7 @@
         {
           "body": null,
           "dangerous": true,
-          "description": "Disconnect an author while retaining immutable publication evidence.",
+          "description": "Disconnect an author. Its drafts and the evidence of published posts stay.",
           "method": "DELETE",
           "name": "delete-connection",
           "operation_id": "delete_linkedin_connection",
@@ -19834,7 +19834,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "List personal authors owned by the caller and manageable workspace pages.",
+          "description": "List the caller's own connections and, for admins, the workspace's.",
           "method": "GET",
           "name": "list-connections",
           "operation_id": "list_linkedin_connections",
@@ -20092,7 +20092,7 @@
             "properties": [
               {
                 "argument": "scope",
-                "description": null,
+                "description": "Who may see and use a connection: its owner, or the workspace's admins.",
                 "name": "scope",
                 "option": "scope",
                 "required": true,
@@ -20102,6 +20102,22 @@
                   "values": [
                     "personal",
                     "workspace"
+                  ]
+                },
+                "sensitive": false
+              },
+              {
+                "argument": "author_type",
+                "description": "What a connection publishes as: a member's profile or a company page.",
+                "name": "author_type",
+                "option": "author-type",
+                "required": true,
+                "schema": {
+                  "kind": "enum",
+                  "nullable": false,
+                  "values": [
+                    "person",
+                    "organization"
                   ]
                 },
                 "sensitive": false
@@ -20137,6 +20153,13 @@
             "required": true,
             "schema": {
               "properties": {
+                "author_type": {
+                  "enum": [
+                    "person",
+                    "organization"
+                  ],
+                  "type": "string"
+                },
                 "connection_id": {
                   "anyOf": [
                     {
@@ -20168,7 +20191,8 @@
                 }
               },
               "required": [
-                "scope"
+                "scope",
+                "author_type"
               ],
               "type": "object"
             },
@@ -34186,7 +34210,7 @@
       ]
     }
   ],
-  "openapi_sha256": "7fd6fd82eae7c654660d1af8748edfe039d269cafc805353b05d6659a7872f82",
+  "openapi_sha256": "a72d4583e3bd9ac37105c05a6cab3c4f46812d4b30695aaf9af41b792dddb47e",
   "operation_count": 366,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
