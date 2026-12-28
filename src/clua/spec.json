@@ -19763,7 +19763,7 @@
         {
           "body": null,
           "dangerous": true,
-          "description": "Disconnect an author while retaining immutable publication evidence.",
+          "description": "Disconnect an author. Its drafts and the evidence of published posts stay.",
           "method": "DELETE",
           "name": "delete-connection",
           "operation_id": "delete_linkedin_connection",
@@ -19834,7 +19834,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "List personal authors owned by the caller and manageable workspace pages.",
+          "description": "List the caller's own connections and, for admins, the workspace's.",
           "method": "GET",
           "name": "list-connections",
           "operation_id": "list_linkedin_connections",
@@ -34210,7 +34210,7 @@
       ]
     }
   ],
-  "openapi_sha256": "a29232001a45199e744dd7acaa4915da677a48320f33d4aa1ce094718df9813a",
+  "openapi_sha256": "a72d4583e3bd9ac37105c05a6cab3c4f46812d4b30695aaf9af41b792dddb47e",
   "operation_count": 366,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
