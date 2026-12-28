@@ -19592,7 +19592,7 @@
         {
           "body": null,
           "dangerous": false,
-          "description": "Consume OAuth state once, seal the grant, and return to integrations.",
+          "description": "Consume OAuth state once, seal the grant, and return to integrations.\n\nEvery outcome is a redirect: ``linkedin`` says connected, denied or failed,\n``linkedin_error`` names the reason of a failure.",
           "method": "GET",
           "name": "complete-oauth",
           "operation_id": "complete_linkedin_oauth",
@@ -34186,7 +34186,7 @@
       ]
     }
   ],
-  "openapi_sha256": "9bb721ac6e91321c7dc181dd749edcf31ce9316aaf7fcaf7ddbf440364eab81e",
+  "openapi_sha256": "7fd6fd82eae7c654660d1af8748edfe039d269cafc805353b05d6659a7872f82",
   "operation_count": 366,
   "product": "clua",
   "security_scheme": "CluaPersonalAccessToken"
